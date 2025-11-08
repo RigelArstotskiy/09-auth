@@ -1,14 +1,13 @@
 import css from "./SearchBox.module.css";
 
 interface SearchBoxProps {
-  onChange: (q: string) => void;
+  onSearch: (search: string) => void;
+  searchQuery: string;
 }
 
-export default function SearchBox({ onChange }: SearchBoxProps) {
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value;
-    onChange(query);
-  };
+export default function SearchBox({ onSearch, searchQuery }: SearchBoxProps) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+    onSearch(e.target.value);
 
   return (
     <input
@@ -16,6 +15,7 @@ export default function SearchBox({ onChange }: SearchBoxProps) {
       type="text"
       placeholder="Search notes"
       onChange={handleChange}
+      defaultValue={searchQuery}
     />
   );
 }

@@ -12,8 +12,8 @@
   border: 1px solid #dee2e6;
   border-radius: 4px;
   cursor: pointer;
-  min-width: 36px;
-  height: 36px;
+  min-width: 22px;
+  height: 22px;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -46,4 +46,23 @@
 .active a {
   color: #fff !important;
   font-weight: 500;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media screen and (min-width: 425px) {
+  .pagination li {
+    min-width: 26px;
+    height: 26px;
+  }
+}
+
+@media screen and (min-width: 991px) {
+  .pagination li {
+    min-width: 36px;
+    height: 36px;
+  }
 }
